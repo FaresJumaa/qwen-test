@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نظام جرد المطعم</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+        background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3e 50%, #0d0d2b 100%);
+        min-height: 100dvh;
+        padding: 16px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .home {
+        width: 100%;
+        max-width: 100%;
+        margin-top: 8vh;
+    }
+
+    .home-header {
+        text-align: center;
+        color: #fff;
+        margin-bottom: 28px;
+    }
+
+    .home-header h1 {
+        font-size: 22px;
+        font-weight: 900;
+        background: linear-gradient(135deg, #e0e0e0, #ffffff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .home-header p {
+        margin-top: 8px;
+        font-size: 13px;
+        color: #78909c;
+    }
+
+    .cards {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .card {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 16px;
+        background: #1e2133;
+        border-radius: 14px;
+        padding: 18px 16px;
+        text-decoration: none;
+        border: 1px solid #333854;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255,255,255,0.04);
+        transition: all 0.2s ease;
+        position: relative;
+        overflow: hidden;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .card::before {
+        content: '';
+        position: absolute;
+        top: 0; right: 0; bottom: 0;
+        width: 4px;
+        background: var(--accent);
+        opacity: 0.9;
+    }
+
+    .card:active {
+        transform: scale(0.98);
+        border-color: var(--accent);
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.04);
+    }
+
+    .card .icon {
+        font-size: 36px;
+        line-height: 1;
+        flex-shrink: 0;
+    }
+
+    .card .card-text {
+        flex: 1;
+    }
+
+    .card h2 {
+        font-size: 15px;
+        font-weight: 700;
+        color: #e8eaed;
+        margin-bottom: 2px;
+    }
+
+    .card p {
+        font-size: 12px;
+        color: #78909c;
+        text-align: right;
+        line-height: 1.6;
+    }
+
+    .card-gardens    { --accent: #66bb6a; }
+    .card-marj       { --accent: #42a5f5; }
+    .card-central    { --accent: #ab47bc; }
+    .card-transfer   { --accent: #26c6da; }
+    .card-purchasing { --accent: #ff7043; }
+    .card-platetx    { --accent: #8d6e63; }
+    .card-calculator { --accent: #ffd54f; }
+
+    #calcModal { display:none; flex-direction:column; }
+    #calcModal.show { display:flex; }
+    #calcPrev { text-align:left; }
+    #calcCurrent { text-align:left; }
+
+    @media (min-width: 600px) {
+        body { padding: 24px; }
+        .home { margin-top: 10vh; max-width: 1100px; }
+        .home-header { margin-bottom: 40px; }
+        .home-header h1 { font-size: 30px; }
+        .home-header p { font-size: 14px; }
+        .cards { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        .card {
+            flex-direction: column;
+            align-items: center;
+            padding: 32px 20px;
+            gap: 12px;
+            border-radius: 18px;
+            border-top: 3px solid var(--accent);
+            border-right: 1px solid #333854;
+            background: #1e2133;
+        }
+        .card::before {
+            top: 0; right: auto; bottom: auto;
+            width: auto; height: 3px;
+        }
+        .card .icon { font-size: 46px; }
+        .card h2 { font-size: 18px; }
+        .card p { font-size: 13px; text-align: center; }
+        .card:active { transform: none; }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+        }
+    }
+
+    @media (min-width: 960px) {
+        .home { max-width: 1200px; }
+        .cards { grid-template-columns: repeat(3, 1fr); }
+    }
+</style>
+</head>
+<body>
+
+<div class="home">
+    <div class="home-header">
+        <h1>نظام جرد المطعم</h1>
+        <p>اختر الفرع أو الأداة التي تريد الدخول إليها</p>
+    </div>
+
+    <div class="cards">
+        <a class="card card-platetx" href="transfer/index.html">
+            <div class="icon">🚚</div>
+            <h2>تحويل الصحون والتعبئة</h2>
+            <p>ملف تحويل جاهز لفوديكس يغطي النقص بالكرتونة والربطة</p>
+        </a>
+
+        <a class="card card-gardens" href="gardens/index.html">
+            <div class="icon">🌿</div>
+            <h2>فرع الجاردنز</h2>
+            <p>جرد ومتابعة مخزون فرع الجاردنز</p>
+        </a>
+
+        <a class="card card-marj" href="marj/index.html">
+            <div class="icon">🏙️</div>
+            <h2>فرع مرج الحمام</h2>
+            <p>جرد ومتابعة مخزون فرع مرج الحمام</p>
+        </a>
+
+        <a class="card card-central" href="central/index.html">
+            <div class="icon">🏬</div>
+            <h2>المركزي</h2>
+            <p>جرد المستودع المركزي</p>
+        </a>
+
+        <a class="card card-transfer" href="branch-transfer.html">
+            <div class="icon">🔄</div>
+            <h2>المنقولات بين الفروع</h2>
+            <p>نقل المخزون بين الفروع</p>
+        </a>
+
+        <a class="card card-purchasing" href="purchasing/index.html">
+            <div class="icon">🛒</div>
+            <h2>المشتريات</h2>
+            <p>متابعة الحدود الدنيا والموردين لكل الفروع</p>
+        </a>
+
+        <div class="card card-calculator" onclick="toggleCalc()" style="cursor:pointer;">
+            <div class="icon">🧮</div>
+            <h2>آلة حاسبة</h2>
+            <p>آلة حاسبة سريعة للاستخدام اليومي</p>
+        </div>
+    </div>
+</div>
+
+<!-- Calculator Modal -->
+<div id="calcModal" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.7); backdrop-filter:blur(6px); justify-content:center; align-items:center; padding:16px;">
+    <div style="background:#1a1d30; border-radius:20px; padding:20px; width:100%; max-width:340px; box-shadow:0 20px 60px rgba(0,0,0,0.6); border:1px solid #2d3154; display:flex; flex-direction:column; gap:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="color:#78909c; font-size:13px;">آلة حاسبة</span>
+            <span onclick="toggleCalc()" style="color:#ef5350; font-size:22px; cursor:pointer; line-height:1;" title="إغلاق">✕</span>
+        </div>
+        <div id="calcDisplay" style="background:#0d0f1a; border-radius:14px; padding:18px 16px; text-align:left; direction:ltr; min-height:70px; display:flex; flex-direction:column; justify-content:flex-end; border:1px solid #2d3154;">
+            <div id="calcPrev" style="color:#546e7a; font-size:14px; min-height:20px; text-align:right;"></div>
+            <div id="calcCurrent" style="color:#ffffff; font-size:32px; font-weight:700; overflow-x:auto; white-space:nowrap;">0</div>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px;">
+            <button onclick="calcBtn('C')" style="background:#37474f; color:#fff; border:none; border-radius:12px; padding:16px; font-size:18px; font-weight:700; cursor:pointer; font-family:'Cairo',sans-serif; transition:background 0.15s;">C</button>
+            <button onclick="calcBtn('±')" style="background:#37474f; color:#fff; border:none; border-radius:12px; padding:16px; font-size:18px; font-weight:700; cursor:pointer; font-family:'Cairo',sans-serif; transition:background 0.15s;">±</button>
+            <button onclick="calcBtn('%')" style="background:#37474f; color:#fff; border:none; border-radius:12px; padding:16px; font-size:18px; font-weight:700; cursor:pointer; font-family:'Cairo',sans-serif; transition:background 0.15s;">%</button>
+            <button onclick="calcBtn('÷')" style="background:#ff7043; color:#fff; border:none; border-radius:12px; padding:16px; font-size:20px; font-weight:700; cursor:pointer; font-family:'Cairo',sans-serif; transition:background 0.15s;">÷</button>
+
+            <button onclick="calcBtn('7')" style="background:#232740; color:#e8eaed; border:none; border-radius:12px; padding:16px; font-size:18px; font-weight:600; cursor:pointer; font-family:'Cairo',sans-serif; transition:background 0.15s;">7</button>
+            <button onclick="calcBtn('8')" style="background:#232740; color:#e8eaed; border:none; border-radius:12px; padding:16px; font-size:18px; font-weight:600; cursor:pointer; font-family:'Cairo',sans-serif; transition:background 0.15s;">8</button>
+            <button onclick="calcBtn('9')" style="background:#232740; color:#e8eaed; border:none; border-radius:12px; padding:16px; font-size:18px; font-weight:600; cursor:pointer; font-family:'Cairo',sans-serif; transition:background 0.15s;">9</button>
+            <button onclick="calcBtn('×')" style="background:#ff7043; color:#fff; border:none; border-radius:12px; padding:16px; font-size:20px; font-weight:700; cursor:pointer; font-family:'Cairo',sans-serif; transition:background 0.15s;">×</button>
+
+            <button onclick="calcBtn('4')" style="background:#232740; color:#e8eaed; border:none; border-radius:12px; padding:16px; font-size:18px; font-weight:600; cursor:pointer; font-family:'Cairo',sans-serif; transition:background 0.15s;">4</button>
+            <button onclick="calcBtn('5')" style="background:#232740; color:#e8eaed; border:none; border-radius:12px; padding:16px; font-size:18px; font-weight:600; cursor:pointer; font-family:'Cairo',sans-serif; transition:background 0.15s;">5</button>
+            <button onclick="calcBtn('6')" style="background:#232740; color:#e8eaed; border:none; border-radius:12px; padding:16px; font-size:18px; font-weight:600; cursor:pointer; font-family:'Cairo',sans-serif; transition:background 0.15s;">6</button>
+            <button onclick="calcBtn('-')" style="background:#ff7043; color:#fff; border:none; border-radius:12px; padding:16px; font-size:20px; font-weight:700; cursor:pointer; font-family:'Cairo',sans-serif; transition:background 0.15s;">−</button>
+
+            <button onclick="calcBtn('1')" style="background:#232740; color:#e8eaed; border:none; border-radius:12px; padding:16px; font-size:18px; font-weight:600; cursor:pointer; font-family:'Cairo',sans-serif; transition:background 0.15s;">1</button>
+            <button onclick="calcBtn('2')" style="background:#232740; color:#e8eaed; border:none; border-radius:12px; padding:16px; font-size:18px; font-weight:600; cursor:pointer; font-family:'Cairo',sans-serif; transition:background 0.15s;">2</button>
+            <button onclick="calcBtn('3')" style="background:#232740; color:#e8eaed; border:none; border-radius:12px; padding:16px; font-size:18px; font-weight:600; cursor:pointer; font-family:'Cairo',sans-serif; transition:background 0.15s;">3</button>
+            <button onclick="calcBtn('+')" style="background:#ff7043; color:#fff; border:none; border-radius:12px; padding:16px; font-size:20px; font-weight:700; cursor:pointer; font-family:'Cairo',sans-serif; transition:background 0.15s;">+</button>
+
+            <button onclick="calcBtn('0')" style="background:#232740; color:#e8eaed; border:none; border-radius:12px; padding:16px; font-size:18px; font-weight:600; cursor:pointer; font-family:'Cairo',sans-serif; transition:background 0.15s; grid-column:span 2;">0</button>
+            <button onclick="calcBtn('.')" style="background:#232740; color:#e8eaed; border:none; border-radius:12px; padding:16px; font-size:18px; font-weight:600; cursor:pointer; font-family:'Cairo',sans-serif; transition:background 0.15s;">.</button>
+            <button onclick="calcBtn('=')" style="background:#66bb6a; color:#fff; border:none; border-radius:12px; padding:16px; font-size:20px; font-weight:700; cursor:pointer; font-family:'Cairo',sans-serif; transition:background 0.15s;">=</button>
+        </div>
+    </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="shared/supabase-client.js"></script>
+<script>
+    // طلب خفيف لمجرد إبقاء مشروع Supabase نشط — ما إله علاقة بأي بيانات جرد
+    if (typeof pingSupabase === 'function') pingSupabase('home');
+</script>
+
+<script>
+let calcExpr = '';
+let calcDisplay = document.getElementById('calcCurrent');
+let calcPrev = document.getElementById('calcPrev');
+
+function toggleCalc() {
+    const modal = document.getElementById('calcModal');
+    modal.classList.toggle('show');
+}
+
+function calcBtn(btn) {
+    if (btn === 'C') {
+        calcExpr = '';
+        calcDisplay.textContent = '0';
+        calcPrev.textContent = '';
+        return;
+    }
+
+    if (btn === '=') {
+        try {
+            let expr = calcExpr
+                .replace(/×/g, '*')
+                .replace(/÷/g, '/')
+                .replace(/−/g, '-');
+            let result = Function('"use strict"; return (' + expr + ')')();
+            calcPrev.textContent = calcExpr + ' =';
+            calcExpr = String(result);
+            calcDisplay.textContent = calcExpr;
+        } catch {
+            calcPrev.textContent = calcExpr + ' =';
+            calcExpr = '';
+            calcDisplay.textContent = 'خطأ';
+        }
+        return;
+    }
+
+    // Prevent consecutive operators
+    const ops = ['+', '-', '×', '÷', '%'];
+    if (ops.includes(btn) && ops.includes(calcExpr.slice(-1))) {
+        calcExpr = calcExpr.slice(0, -1);
+    }
+
+    // Prevent multiple dots
+    if (btn === '.') {
+        let parts = calcExpr.split(/[+\-×÷]/);
+        let lastPart = parts[parts.length - 1];
+        if (lastPart.includes('.')) return;
+        if (!lastPart) return;
+    }
+
+    calcExpr += btn;
+    calcDisplay.textContent = calcExpr;
+}
+</script>
+<script>document.write('<script src="shared/version-stamp.js?v=' + Date.now() + '"><\/script>');</script>
+</body>
+</html>
